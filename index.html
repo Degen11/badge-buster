@@ -48,6 +48,9 @@
       --text-dim: #8888a0;
       --accent: #3b82f6;
       --accent-glow: rgba(59, 130, 246, 0.25);
+      --accent-text: #60a5fa;
+      --accent-fill: #2563eb;
+      --accent-fill-hover: #1d4ed8;
       --danger: #ff3b30;
       --badge-pop: #ff3b30;
       --phone-body: #1c1c2a;
@@ -69,6 +72,7 @@
       --text-dim: #6b6b80;
       --accent: #3b82f6;
       --accent-glow: rgba(59, 130, 246, 0.2);
+      --accent-text: #1d4ed8;
       --phone-body: #d8d8e4;
       --phone-screen: #eaeaf0;
       --dock-bg: rgba(0, 0, 0, 0.06);
@@ -114,8 +118,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
+      color: var(--text);
       transition: background 0.3s ease, border-color 0.3s ease;
       backdrop-filter: blur(10px);
     }
@@ -233,6 +238,14 @@
       animation: phone-float 4s ease-in-out infinite;
     }
 
+    [data-theme="light"] .phone.clearing {
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 20px 60px rgba(0, 0, 0, 0.15),
+        0 0 80px rgba(59, 130, 246, 0.35),
+        0 0 160px rgba(59, 130, 246, 0.18);
+    }
+
     .screen {
       width: 100%;
       height: 100%;
@@ -300,10 +313,11 @@
       position: absolute;
       top: -6px;
       right: -6px;
-      width: 18px;
+      min-width: 18px;
       height: 18px;
+      padding: 0 4px;
       background: var(--badge-pop);
-      border-radius: 50%;
+      border-radius: 9px;
       border: 2px solid var(--phone-screen);
       display: flex;
       align-items: center;
@@ -361,8 +375,9 @@
       font-size: 15px;
       letter-spacing: 0.02em;
       color: #fff;
-      background: var(--accent);
+      background: var(--accent-fill);
       border: none;
+      min-width: 213px; /* fits the longer label, so the swap to "All Clear" doesn't resize it */
       padding: 14px 48px;
       border-radius: 50px;
       cursor: pointer;
@@ -375,7 +390,7 @@
     .clear-btn:hover {
       transform: translateY(-1px);
       box-shadow: 0 6px 30px var(--accent-glow);
-      background: #4b8ff7;
+      background: var(--accent-fill-hover);
     }
 
     .clear-btn:active {
@@ -384,7 +399,7 @@
 
     .clear-btn.cleared {
       background: rgba(59, 130, 246, 0.15);
-      color: var(--text-dim);
+      color: var(--accent-text);
       box-shadow: none;
       cursor: default;
       pointer-events: none;
@@ -433,8 +448,9 @@
     }
 
     .tagline {
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 18px;
+      line-height: 1.55;
+      text-wrap: balance;
       color: var(--text-dim);
       margin-bottom: 28px;
     }
@@ -446,7 +462,7 @@
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       background: rgba(59, 130, 246, 0.1);
       border: 1px solid rgba(59, 130, 246, 0.2);
       padding: 5px 12px;
@@ -455,7 +471,7 @@
     }
 
     .section-block {
-      margin-bottom: 22px;
+      margin-bottom: 32px;
     }
 
     .section-block h2 {
@@ -463,7 +479,7 @@
       font-weight: 700;
       font-size: 18px;
       color: var(--text);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       letter-spacing: -0.01em;
     }
 
@@ -488,12 +504,13 @@
     }
 
     .footnote a {
-      color: var(--accent);
-      text-decoration: none;
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .footnote a:hover {
-      text-decoration: underline;
+      text-decoration-thickness: 2px;
     }
 
     /* ─── Responsive ─── */
@@ -501,10 +518,14 @@
       .page {
         flex-direction: column;
         gap: 40px;
-        padding: 48px 24px 40px;
+        padding: 76px 24px 40px; /* top clears the fixed theme toggle */
       }
 
+      .theme-toggle { top: 16px; }
+
       h1 { font-size: 34px; }
+      .tagline { font-size: 16px; line-height: 1.6; }
+      .section-block { text-align: left; }
 
       .text-side {
         text-align: center;
