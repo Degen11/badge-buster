@@ -10,7 +10,7 @@ Badge Buster is a design concept, not a shipping product. iOS and Android sandbo
 
 ## Live Demo
 
-[badge-buster.vercel.app](https://badge-buster.vercel.app)
+[badgebuster.app](https://badgebuster.app)
 
 ## Why?
 
@@ -20,7 +20,7 @@ Badge fatigue is real. Those little red circles are engineered to pull you back 
 
 Deliberately minimal — this is a single static HTML file with inline CSS and vanilla JS. No build step, no framework, no dependencies:
 
-- App icons pulled live from the [Simple Icons](https://simpleicons.org) CDN
+- App icons from [Simple Icons](https://simpleicons.org), inlined so they never load late or break
 - Dark/light theme toggle using the [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API) for the circular reveal animation
 - [Vercel Analytics](https://vercel.com/analytics) for pageview tracking
 - Deployed on Vercel as a static site

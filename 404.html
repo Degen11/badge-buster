@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found | Badge Buster</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>
+    // Same theme rule as index.html: saved choice wins, then the OS preference
+    (function () {
+      let theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (!theme && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+      if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+  <!-- System fonts and an inline logo only, so the error page has nothing of its own to fail -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #0a0a0f; --text: #e8e8f0; --text-dim: #8888a0; }
+    [data-theme="light"] { --bg: #f0f0f5; --text: #1a1a2e; --text-dim: #6b6b80; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    svg { width: 72px; height: 72px; margin-bottom: 24px; }
+    h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 12px; }
+    p { font-size: 16px; line-height: 1.6; color: var(--text-dim); max-width: 380px; margin-bottom: 28px; }
+    a {
+      color: #fff;
+      background: #2563eb;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+    }
+    a:hover { background: #1d4ed8; }
+    a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 128 128" aria-hidden="true">
+    <rect width="128" height="128" rx="28" fill="#0a0a0a"/>
+    <path d="M37.15 84.85A34 34 0 1 1 84.85 37.15Z" fill="#fafafa"/>
+    <path d="M90.85 43.15A34 34 0 1 1 43.15 90.85Z" fill="#ff3b30"/>
+  </svg>
+  <h1>There's nothing here</h1>
+  <p>This page doesn't exist, or the link has a typo. The badge clearing demo is on the home page.</p>
+  <a href="/">Go to Badge Buster</a>
+</body>
+</html>
