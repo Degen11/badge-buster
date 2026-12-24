@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://badgebuster.app/sitemap.xml
