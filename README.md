@@ -10,7 +10,7 @@ Badge Buster is a design concept, not a shipping product. iOS and Android sandbo
 
 ## Live Demo
 
-[badge-buster.vercel.app](https://badge-buster.vercel.app)
+[badgebuster.app](https://badgebuster.app)
 
 ## Why?
 
@@ -32,6 +32,14 @@ It's a single HTML file. Open `index.html` in your browser or serve it however y
 ```bash
 npx serve .
 ```
+
+The metadata, sitemap, `robots.txt`, `llms.txt` and structured data have a dependency-free check:
+
+```bash
+node --test tests/*.test.mjs
+```
+
+When you change the page, update `dateModified` in `index.html` and `lastmod` in `sitemap.xml` together.
 
 ## History
 

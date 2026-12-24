@@ -91,7 +91,7 @@
   <text x="159" y="517" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="13" fill="#5878c8" text-anchor="middle" font-weight="500">A UX concept · No app needed</text>
 
   <!-- URL -->
-  <text x="60" y="578" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" fill="#4060a0" letter-spacing="0.4">badge-buster.vercel.app</text>
+  <text x="60" y="578" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" fill="#4060a0" letter-spacing="0.4">badgebuster.app</text>
 
   <!-- Scattered decorative red dots (badge fatigue motif) -->
   <circle cx="672" cy="148" r="4.5" fill="#ff3b30" opacity="0.28"/>

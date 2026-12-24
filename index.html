@@ -1,26 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Badge Buster</title>
-  <meta name="description" content="Badge Buster is a UX concept that lets you clear every notification badge from your home screen with one tap. A design exploration of a calmer phone experience." />
+  <title>Badge Buster: Clear Every Notification Badge in One Tap</title>
+  <meta name="description" content="Badge Buster is a UX concept that clears every notification badge from your home screen with one tap. A design exploration of a calmer phone experience." />
+  <link rel="canonical" href="https://badgebuster.app/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Badge Buster" />
   <meta property="og:description" content="One tap to wipe every red dot off your home screen. A UX concept for a calmer phone." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://badge-buster.vercel.app/og-image.png" />
+  <meta property="og:site_name" content="Badge Buster" />
+  <meta property="og:image" content="https://badgebuster.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="https://badge-buster.vercel.app" />
+  <meta property="og:image:alt" content="Badge Buster: a phone home screen covered in red notification badges above a Clear All Badges button" />
+  <meta property="og:url" content="https://badgebuster.app/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Badge Buster" />
   <meta name="twitter:description" content="One tap to wipe every red dot off your home screen. A UX concept for a calmer phone." />
-  <meta name="twitter:image" content="https://badge-buster.vercel.app/og-image.png" />
+  <meta name="twitter:image" content="https://badgebuster.app/og-image.png" />
+
+  <!-- Structured data. Keep dateModified in step with lastmod in sitemap.xml -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://badgebuster.app/#website",
+        "url": "https://badgebuster.app/",
+        "name": "Badge Buster",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://badgebuster.app/#author" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://badgebuster.app/#webpage",
+        "url": "https://badgebuster.app/",
+        "name": "Badge Buster: Clear Every Notification Badge in One Tap",
+        "description": "Badge Buster is a UX concept that clears every notification badge from your home screen with one tap. A design exploration of a calmer phone experience.",
+        "inLanguage": "en",
+        "datePublished": "2026-02-17",
+        "dateModified": "2026-12-24",
+        "isPartOf": { "@id": "https://badgebuster.app/#website" },
+        "mainEntity": { "@id": "https://badgebuster.app/#concept" }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://badgebuster.app/#concept",
+        "name": "Badge Buster",
+        "genre": "UX concept",
+        "abstract": "A design exploration of clearing every phone notification badge with one tap. It is not a shipping product: iOS and Android sandbox apps, so no app can clear another app's badges.",
+        "image": "https://badgebuster.app/og-image.png",
+        "dateCreated": "2026-02-17",
+        "license": "https://github.com/Degen11/badge-buster/blob/main/LICENSE",
+        "sameAs": "https://github.com/Degen11/badge-buster",
+        "creator": { "@id": "https://badgebuster.app/#author" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://badgebuster.app/#author",
+        "name": "Degen Hill",
+        "url": "https://github.com/Degen11"
+      }
+    ]
+  }
+  </script>
 
   <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Outfit:wght@300;400;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Outfit:wght@300;400;600;700;800&display=swap" /></noscript>
 
@@ -35,7 +87,6 @@
 
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
-<script defer src="/_vercel/analytics/script.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -330,6 +381,9 @@
       z-index: 2;
     }
 
+    /* Counts live in an attribute so text extraction doesn't open with "3 12 1 5…" */
+    .badge::before { content: attr(data-count); }
+
     .badge.hidden {
       transform: scale(0);
       opacity: 0;
@@ -598,44 +652,44 @@
     </svg>
   </button>
 
-  <div class="page">
+  <main class="page">
 
     <!-- Left: Demo -->
     <div class="demo-side">
-      <div class="phone phone-entrance" id="phone">
+      <div class="phone phone-entrance" id="phone" role="img" aria-label="Phone home screen with 16 apps, most of them showing red notification badges">
         <div class="screen">
           <div class="app-grid">
             <!-- Row 1 -->
             <div class="app-row">
               <div class="app-icon" style="background: #EA4335;">
                 <img src="https://cdn.simpleicons.org/gmail/ffffff" alt="Gmail">
-                <span class="badge pop">3</span>
+                <span class="badge pop" data-count="3"></span>
               </div>
               <div class="app-icon" style="background: #25D366;">
                 <img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="WhatsApp">
-                <span class="badge pop">12</span>
+                <span class="badge pop" data-count="12"></span>
               </div>
               <div class="app-icon" style="background: linear-gradient(135deg, #833AB4, #E1306C, #F77737);">
                 <img src="https://cdn.simpleicons.org/instagram/ffffff" alt="Instagram">
-                <span class="badge pop">1</span>
+                <span class="badge pop" data-count="1"></span>
               </div>
               <div class="app-icon" style="background: #000000;">
                 <img src="https://cdn.simpleicons.org/x/ffffff" alt="X">
-                <span class="badge pop">5</span>
+                <span class="badge pop" data-count="5"></span>
               </div>
             </div>
             <!-- Row 2 -->
             <div class="app-row">
               <div class="app-icon" style="background: #5865F2;">
                 <img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord">
-                <span class="badge pop">8</span>
+                <span class="badge pop" data-count="8"></span>
               </div>
               <div class="app-icon" style="background: #1DB954;">
                 <img src="https://cdn.simpleicons.org/spotify/ffffff" alt="Spotify">
               </div>
               <div class="app-icon" style="background: #FF0000;">
                 <img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube">
-                <span class="badge pop">2</span>
+                <span class="badge pop" data-count="2"></span>
               </div>
               <div class="app-icon" style="background: #0088CC;">
                 <img src="https://cdn.simpleicons.org/telegram/ffffff" alt="Telegram">
@@ -648,32 +702,32 @@
               </div>
               <div class="app-icon" style="background: #FF4500;">
                 <img src="https://cdn.simpleicons.org/reddit/ffffff" alt="Reddit">
-                <span class="badge pop">99</span>
+                <span class="badge pop" data-count="99"></span>
               </div>
               <div class="app-icon" style="background: #FFFC00;">
                 <img src="https://cdn.simpleicons.org/snapchat/000000" alt="Snapchat">
               </div>
               <div class="app-icon" style="background: #000000;">
                 <img src="https://cdn.simpleicons.org/threads/ffffff" alt="Threads">
-                <span class="badge pop">7</span>
+                <span class="badge pop" data-count="7"></span>
               </div>
             </div>
           </div>
           <div class="dock">
             <div class="app-icon" style="background: #34C759;">
               <img src="https://cdn.simpleicons.org/imessage/ffffff" alt="Messages">
-              <span class="badge pop">24</span>
+              <span class="badge pop" data-count="24"></span>
             </div>
             <div class="app-icon" style="background: #007AFF;">
               <img src="https://cdn.simpleicons.org/safari/ffffff" alt="Safari">
-              <span class="badge pop">6</span>
+              <span class="badge pop" data-count="6"></span>
             </div>
             <div class="app-icon" style="background: #FC3D39;">
               <img src="https://cdn.simpleicons.org/applemusic/ffffff" alt="Apple Music">
             </div>
             <div class="app-icon" style="background: #FF9500;">
               <img src="https://cdn.simpleicons.org/appstore/ffffff" alt="App Store">
-              <span class="badge pop">41</span>
+              <span class="badge pop" data-count="41"></span>
             </div>
           </div>
         </div>
@@ -685,7 +739,7 @@
     </div>
 
     <!-- Right: Copy -->
-    <div class="text-side">
+    <article class="text-side">
       <div class="concept-label fade-up fade-up-d1">Concept</div>
       <h1 class="fade-up fade-up-d2">Badge Buster</h1>
       <p class="tagline fade-up fade-up-d3">
@@ -694,15 +748,15 @@
 
       <div class="divider fade-up fade-up-d3"></div>
 
-      <div class="section-block fade-up fade-up-d4">
+      <section class="section-block fade-up fade-up-d4">
         <h2>The idea</h2>
         <p>
           You know that creeping anxiety when your home screen is littered with red badges?
           12 unread chats, 99 Reddit alerts, 41 updates you'll never install. Badge Buster's
           premise is dead simple — one button, all of it gone.
         </p>
-      </div>
-      <div class="section-block fade-up fade-up-d4">
+      </section>
+      <section class="section-block fade-up fade-up-d4">
         <h2>Why it's a concept</h2>
         <p>
           iOS and Android sandbox every app for security reasons, meaning no app can reach
@@ -710,22 +764,23 @@
           — it's a design exploration of what the UX <em>could</em> feel like if that
           restriction didn't exist.
         </p>
-      </div>
-      <div class="section-block fade-up fade-up-d5">
+      </section>
+      <section class="section-block fade-up fade-up-d5">
         <h2>The frustration it reflects</h2>
         <p>
           Those little red circles are engineered to pull you back in. Most of the time
           they're noise, not signal. Badge Buster is a nod to the shared desire for a
           calmer, less demanding phone.
         </p>
-      </div>
+      </section>
 
-      <p class="footnote fade-up fade-up-d5">
+      <footer class="footnote fade-up fade-up-d5">
         Built by <a href="https://github.com/Degen11" target="_blank" rel="noopener">Degen Hill</a>
         &nbsp;&middot;&nbsp; A UX concept, not a shipping product.
-      </p>
-    </div>
-  </div>
+        &nbsp;&middot;&nbsp; <a href="https://github.com/Degen11/badge-buster" target="_blank" rel="noopener">Source on GitHub</a>
+      </footer>
+    </article>
+  </main>
 
   <script>
     let cleared = false;
