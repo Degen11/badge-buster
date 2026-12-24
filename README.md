@@ -10,7 +10,7 @@ Badge Buster is a design concept, not a shipping product. iOS and Android sandbo
 
 ## Live Demo
 
-[badge-buster.vercel.app](https://badge-buster.vercel.app)
+[badgebuster.app](https://badgebuster.app)
 
 ## Why?
 
