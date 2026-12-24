@@ -18,10 +18,11 @@ Badge fatigue is real. Those little red circles are engineered to pull you back 
 
 ## Stack
 
-Deliberately minimal — this is a single static HTML file with inline CSS and vanilla JS. No build step, no framework, no dependencies:
+Deliberately minimal: this is a single static HTML file with inline CSS and vanilla JS. No build step, no framework, no dependencies:
 
 - App icons from [Simple Icons](https://simpleicons.org), inlined as SVG so they show up instantly
-- Dark/light theme toggle using the [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API) for the circular reveal animation
+- The badges fall, bounce and pile up with a small physics loop written by hand, and it stops once they settle
+- Light and dark themes: it follows your device, and the switch in the header (which remembers your choice) uses the [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API) for the circular reveal animation
 - [Vercel Analytics](https://vercel.com/analytics) for pageview tracking
 - Deployed on Vercel as a static site
 

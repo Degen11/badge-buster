@@ -3,7 +3,7 @@
 > Badge Buster is a UX concept that explores clearing every notification badge on your phone with a single tap. It is a design exploration, not a shipping product, and there is no app to download.
 
 - iOS and Android sandbox apps for security and privacy, so no app can clear another app's notification badges. That is why Badge Buster will never ship.
-- The site is one static page with an interactive phone mockup. Pressing "Clear All Badges" animates the mock badges away, and they come back a few seconds later. It never touches a real device.
+- The site is one static page with an interactive phone mockup. Pressing "Clear all 208 badges" knocks the mock badges off the phone and into a pile at the bottom, where you can throw them around until you press again to put them back. It never touches a real device.
 - The point it makes: notification badges are engineered to pull you back into apps, and most of the time they are noise.
 - Created by Degen Hill and released under the MIT license.
 

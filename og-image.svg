@@ -1,280 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Source of og-image.png. The text needs Barlow and Barlow Semi Condensed (Google Fonts) installed to render as intended -->
   <defs>
-    <!-- Background gradient -->
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d0d1a"/>
-      <stop offset="100%" stop-color="#090910"/>
-    </linearGradient>
-
-    <!-- Left blue glow -->
-    <radialGradient id="glowL" cx="22%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Right purple glow -->
-    <radialGradient id="glowR" cx="80%" cy="45%" r="40%">
-      <stop offset="0%" stop-color="#6333dc" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#6333dc" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Blue accent gradient -->
-    <linearGradient id="blue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
-    </linearGradient>
-
-    <!-- Button gradient -->
-    <linearGradient id="btn" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#2563eb"/>
-    </linearGradient>
-
-    <!-- Phone body gradient -->
-    <linearGradient id="phoneBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#252540"/>
-      <stop offset="100%" stop-color="#18182a"/>
-    </linearGradient>
-
-    <!-- Phone drop shadow (blue glow) -->
-    <filter id="shadow" x="-25%" y="-15%" width="150%" height="140%">
-      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#3b82f6" flood-opacity="0.22"/>
-    </filter>
-
-    <!-- Badge glow -->
-    <filter id="badgeGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <!-- Screen clip path -->
-    <clipPath id="screenClip">
-      <rect x="726" y="62" width="224" height="507" rx="28"/>
-    </clipPath>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#0a0a0a" stroke-opacity="0.05" stroke-width="1.5"/></pattern>
+    <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#833AB4"/><stop offset="0.5" stop-color="#E1306C"/><stop offset="1" stop-color="#F77737"/></linearGradient>
+    <symbol id="i-gmail" viewBox="0 0 24 24"><path d="M24 5.46v13.9c0 .91-.73 1.64-1.64 1.64h-3.81v-9.27L12 16.64l-6.54-4.91V21H1.64A1.64 1.64 0 0 1 0 19.37V5.46c0-2.03 2.3-3.18 3.93-1.97l1.53 1.15L12 9.54l6.55-4.9 1.52-1.15A2.45 2.45 0 0 1 24 5.46"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97s-.47-.14-.67.15-.76.97-.94 1.17-.34.22-.64.07-1.26-.46-2.4-1.47a9 9 0 0 1-1.64-2.06c-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.53.15-.17.2-.3.3-.5s.05-.36-.03-.51l-.91-2.21c-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.26.3-1.03 1.02-1.03 2.48s1.06 2.88 1.21 3.08 2.1 3.2 5.08 4.48q1.04.44 1.7.63c.7.22 1.35.2 1.86.11.57-.08 1.76-.71 2-1.4.26-.7.26-1.3.18-1.42-.07-.13-.27-.2-.57-.35m-5.42 7.4A10 10 0 0 1 7 20.42l-.36-.22-3.74.99 1-3.65-.23-.38a10 10 0 0 1-1.51-5.26 9.9 9.9 0 0 1 16.87-6.98 9.8 9.8 0 0 1 2.9 7 9.9 9.9 0 0 1-9.89 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0a11.9 11.9 0 0 0-10.3 17.84L.05 24l6.31-1.65a12 12 0 0 0 5.69 1.44c6.55 0 11.89-5.33 11.9-11.89a11.8 11.8 0 0 0-3.49-8.41"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.03.08a9 9 0 0 0-2.91.57c-.79.3-1.46.72-2.12 1.39A6 6 0 0 0 .62 4.16c-.3.77-.5 1.64-.56 2.92A85 85 0 0 0 0 12.02c0 3.26.02 3.67.08 4.95s.27 2.15.57 2.91c.3.79.72 1.46 1.39 2.12a6 6 0 0 0 2.12 1.38c.77.3 1.64.5 2.92.56 1.27.05 1.69.06 4.94.06s3.67-.02 4.95-.08a9 9 0 0 0 2.91-.57c.79-.3 1.46-.72 2.12-1.38a6 6 0 0 0 1.38-2.13c.3-.77.5-1.64.56-2.92.05-1.28.06-1.68.06-4.94s-.02-3.67-.08-4.95a9 9 0 0 0-.57-2.91A6 6 0 0 0 21.97 2 6 6 0 0 0 19.84.62c-.77-.3-1.64-.5-2.92-.56A86 86 0 0 0 11.98 0C8.72 0 8.3.02 7.03.08m.14 21.7a7 7 0 0 1-2.23-.41 4 4 0 0 1-1.38-.9 4 4 0 0 1-.9-1.37 7 7 0 0 1-.42-2.23 85 85 0 0 1-.08-4.85c0-3.2 0-3.58.06-4.85.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38a4 4 0 0 1 1.38-.9 7 7 0 0 1 2.22-.42c1.27-.06 1.65-.07 4.85-.07 3.2-.01 3.58 0 4.85.06 1.17.05 1.8.24 2.23.4.56.22.96.48 1.38.9s.68.82.9 1.38c.17.42.36 1.05.42 2.22.06 1.27.07 1.65.08 4.85s0 3.59-.06 4.85a7 7 0 0 1-.41 2.23c-.22.56-.48.96-.9 1.38a4 4 0 0 1-1.38.9c-.42.17-1.05.36-2.22.42a85 85 0 0 1-4.85.08c-3.2 0-3.58 0-4.85-.06m9.78-16.2a1.44 1.44 0 1 0 1.44-1.44 1.44 1.44 0 0 0-1.44 1.45M5.84 12A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 5.84 12m2.16 0A4 4 0 1 1 12 16a4 4 0 0 1-4-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M14.23 10.16 22.98 0H20.9l-7.59 8.82L7.25 0h-7l9.18 13.34L.26 24h2.07l8.02-9.32 6.4 9.32h7zm-2.83 3.3-.93-1.33-7.4-10.57h3.19l5.96 8.53.93 1.33 7.76 11.1h-3.19z"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.32 4.37a20 20 0 0 0-4.89-1.52.1.1 0 0 0-.08.04c-.2.38-.44.87-.6 1.25a18 18 0 0 0-5.5 0c-.16-.4-.4-.87-.6-1.25a.1.1 0 0 0-.09-.04 20 20 0 0 0-4.88 1.52l-.04.03A20.3 20.3 0 0 0 .1 18.06l.03.05a20 20 0 0 0 6 3.03.1.1 0 0 0 .08-.02q.7-.95 1.22-2a.1.1 0 0 0-.04-.1 13 13 0 0 1-1.87-.9.1.1 0 0 1 0-.12l.36-.3a.1.1 0 0 1 .08 0 14.2 14.2 0 0 0 12.06 0 .1.1 0 0 1 .08 0l.37.3a.1.1 0 0 1 0 .12 12 12 0 0 1-1.88.9.1.1 0 0 0-.04.1q.55 1.05 1.23 2a.1.1 0 0 0 .08.02c1.96-.6 3.95-1.52 6-3.03l.04-.05c.5-5.18-.84-9.68-3.55-13.66zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.1 2.16 2.42c0 1.34-.96 2.42-2.16 2.42m7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0m5.52 17.34c-.24.36-.66.48-1.02.24q-4.24-2.6-10.56-1.14c-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02m1.44-3.3c-.3.42-.84.6-1.26.3a15.6 15.6 0 0 0-11.94-1.38c-.48.12-1.02-.12-1.14-.6s.12-1.02.6-1.14c4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.24 1.2m.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.5 6.19a3 3 0 0 0-2.12-2.14c-1.87-.5-9.38-.5-9.38-.5s-7.5 0-9.38.5A3 3 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3 3 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81M9.55 15.57V8.43L15.82 12z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.97 7.22c.1 0 .32.03.46.14a.5.5 0 0 1 .17.33c.02.1.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.22-.46-1.9-.9-1.05-.7-1.65-1.13-2.68-1.8-1.18-.78-.41-1.21.26-1.91.18-.19 3.25-2.98 3.3-3.23.02-.04.02-.15-.05-.22s-.17-.04-.25-.02q-.15.03-5.06 3.35-.72.5-1.3.48a9 9 0 0 1-1.86-.44c-.76-.25-1.35-.38-1.3-.8q.04-.32.9-.66a556 556 0 0 1 6.99-3.01c3.33-1.39 4.03-1.63 4.48-1.64"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.53.02Q14.48 0 16.43 0a6.2 6.2 0 0 0 1.76 4.17 7 7 0 0 0 4.24 1.79v4.03a10.7 10.7 0 0 1-5.82-1.9q0 4.38-.02 8.75a7.6 7.6 0 0 1-1.35 3.94 7.5 7.5 0 0 1-5.91 3.21A7.54 7.54 0 0 1 4.17 10.8a7.4 7.4 0 0 1 6.15-1.72c.02 1.48-.04 2.96-.04 4.44a3.5 3.5 0 0 0-3.02.37 3.5 3.5 0 0 0-1.36 1.75c-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87a3.4 3.4 0 0 0 2.77-1.61c.19-.33.4-.67.4-1.06.1-1.79.07-3.57.08-5.36q-.01-6.04.02-12.07"/></symbol>
+    <symbol id="i-reddit" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-8.48 20.49l-2.3 2.28A.72.72 0 0 0 1.75 24H12a12 12 0 0 0 0-24m4.39 3.2a2 2 0 1 1-1.95 2.46A2.4 2.4 0 0 0 12.41 8c1.77.08 3.4.58 4.68 1.37a2.8 2.8 0 0 1 4.51 2.22 2.8 2.8 0 0 1-1.6 2.53c-.08 3.26-3.63 5.88-8 5.88-4.35 0-7.9-2.62-8-5.87a2.8 2.8 0 1 1 2.9-4.75A9.6 9.6 0 0 1 11.56 8a3.23 3.23 0 0 1 2.88-3.22 2 2 0 0 1 1.96-1.6M8.3 11.58c-.78 0-1.46.77-1.5 1.8-.05 1 .64 1.42 1.42 1.42.79 0 1.37-.37 1.42-1.38.05-1.02-.55-1.84-1.34-1.84m7.4 0c-.78 0-1.38.82-1.33 1.84.05 1.01.63 1.38 1.42 1.38s1.47-.41 1.42-1.43c-.04-1.02-.72-1.8-1.5-1.8m-3.7 4q-1.46.01-2.76.14a.22.22 0 0 0-.19.3 3.2 3.2 0 0 0 5.9 0 .22.22 0 0 0-.18-.3q-1.3-.12-2.76-.13"/></symbol>
+    <symbol id="i-snapchat" viewBox="0 0 24 24"><path d="M12.2.8c1 0 4.35.27 5.94 3.81.52 1.2.4 3.22.3 4.85v.06l-.04.51q.11.09.4.1.46-.04 1.04-.31a1 1 0 0 1 .46-.1q.28 0 .5.09c.46.15.74.48.74.83q.02.67-1.21 1.17l-.34.12c-.45.14-1.14.36-1.34.81q-.14.34.12.87l.02.01c.06.14 1.52 3.48 4.79 4.02a.5.5 0 0 1 .42.5 1 1 0 0 1-.05.23q-.35.85-3.14 1.27c-.06.1-.12.38-.17.57q-.04.26-.13.56-.12.4-.56.4h-.03a3 3 0 0 1-.53-.07 6 6 0 0 0-2.19-.06c-.6.1-1.12.46-1.72.88-.86.6-1.83 1.29-3.3 1.29l-.18-.02h-.15a5.3 5.3 0 0 1-3.27-1.28c-.6-.42-1.11-.78-1.71-.89a7 7 0 0 0-.93-.07c-.54 0-.96.09-1.27.15q-.32.06-.54.07c-.38 0-.52-.22-.58-.42q-.1-.3-.14-.57c-.05-.18-.1-.5-.17-.57Q.4 19.27.06 18.4a1 1 0 0 1-.06-.23.5.5 0 0 1 .42-.5c3.26-.55 4.73-3.89 4.8-4.03v-.03q.28-.52.13-.86c-.2-.44-.89-.66-1.34-.81l-.34-.12c-1.1-.44-1.26-.93-1.2-1.28.1-.47.68-.79 1.17-.79q.22 0 .38.08.64.3 1.1.3.36-.02.47-.11l-.04-.57c-.1-1.62-.23-3.65.3-4.84A6.3 6.3 0 0 1 11.73.8h.48z"/></symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24"><path d="M18.26 11.1c-.03-3.49-1.92-5.59-5.1-5.59-2.14 0-3.93.96-4.87 2.5l2.06 1.44c.54-.84 1.27-1.54 2.63-1.54 1.53 0 2.32.85 2.54 2.43a15 15 0 0 0-2.23-.18c-4.13 0-6.07 1.87-6.07 4.34s1.94 3.99 4.8 3.99c3.14 0 5.02-2.12 5.78-4.74.8.37 1.35 1.2 1.35 2.47 0 3.4-3.9 5.24-7.22 5.24-4.88 0-8.07-3.21-8.07-8.43 0-6.39 4.22-10.48 9.9-10.48 3.8 0 5.69 1.67 6.97 3.9l2.1-1.47C21.44 2.08 18.33 0 13.66 0 6.23 0 1.16 5.28 1.16 12.93c0 7 4.96 11.07 10.86 11.07 4.88 0 9.81-2.85 9.81-7.72 0-2.54-1.46-4.23-3.57-5.18m-6.33 4.85c-1.07 0-2.02-.51-2.02-1.45 0-1.48 1.82-1.94 3.6-1.94q1.03 0 1.93.18c-.42 1.92-1.67 3.21-3.5 3.21"/></symbol>
+    <symbol id="i-messages" viewBox="0 0 24 24"><path d="M5.29 0A5.27 5.27 0 0 0 0 5.29v13.43A5.27 5.27 0 0 0 5.29 24h13.43A5.27 5.27 0 0 0 24 18.72V5.29A5.27 5.27 0 0 0 18.72 0ZM12 4.15a8.8 7.34 0 0 1 8.8 7.34 8.8 7.34 0 0 1-8.8 7.34 8.8 7.34 0 0 1-2.5-.3 8.66 7.34 0 0 1-3.57 1.4 9.93 7.34 0 0 0 1.54-2.15 8.8 7.34 0 0 1-4.28-6.29A8.8 7.34 0 0 1 12 4.15"/></symbol>
+    <symbol id="i-safari" viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0m0 .95q.11 0 .12.12V2.9q0 .1-.12.11a.1.1 0 0 1-.12-.11V1.07q0-.11.12-.12m-.94.04q.09.01.1.1l.08.93a.1.1 0 0 1-.1.12.1.1 0 0 1-.13-.1l-.08-.92a.1.1 0 0 1 .1-.12h.03m1.89 0h.02a.1.1 0 0 1 .1.13l-.08.91a.1.1 0 0 1-.12.1h-.01a.1.1 0 0 1-.1-.11l.08-.92a.1.1 0 0 1 .1-.1m-2.84.13a.1.1 0 0 1 .1.09l.32 1.82a.1.1 0 0 1-.09.13.1.1 0 0 1-.13-.1l-.32-1.81a.1.1 0 0 1 .09-.13zm3.78 0h.03q.1.03.1.13l-.33 1.82a.1.1 0 0 1-.13.09.1.1 0 0 1-.1-.13l.32-1.82a.1.1 0 0 1 .11-.1m-4.71.2q.08 0 .1.09l.24.89a.1.1 0 0 1-.08.14.1.1 0 0 1-.14-.08l-.24-.9a.1.1 0 0 1 .08-.13zm5.64 0h.04q.1.05.08.15l-.24.89a.1.1 0 0 1-.14.08.1.1 0 0 1-.08-.14l.24-.9a.1.1 0 0 1 .1-.08m-6.56.29a.1.1 0 0 1 .1.07L9 3.42a.1.1 0 0 1-.06.14h-.02a.1.1 0 0 1-.14-.06l-.63-1.74a.1.1 0 0 1 .07-.14zm7.47 0h.04l.01.01a.1.1 0 0 1 .07.14l-.63 1.74a.1.1 0 0 1-.14.06h-.02a.1.1 0 0 1-.06-.14l.63-1.74a.1.1 0 0 1 .1-.07m-8.35.36a.1.1 0 0 1 .1.07l.4.84a.1.1 0 0 1-.06.15.1.1 0 0 1-.15-.05l-.4-.84a.1.1 0 0 1 .06-.15zm9.24 0 .05.02a.1.1 0 0 1 .05.15l-.39.83a.1.1 0 0 1-.14.06h-.01a.1.1 0 0 1-.06-.15l.4-.84a.1.1 0 0 1 .1-.06m-10.09.45q.06 0 .1.05l.92 1.6a.1.1 0 0 1-.04.15.1.1 0 0 1-.16-.04l-.92-1.6a.1.1 0 0 1 .04-.15zm10.94 0 .05.01a.1.1 0 0 1 .05.16l-.93 1.6a.1.1 0 0 1-.15.03.1.1 0 0 1-.05-.15l.93-1.6a.1.1 0 0 1 .1-.05m-11.74.51a.1.1 0 0 1 .1.05l.52.75a.1.1 0 0 1-.02.16.1.1 0 0 1-.17-.03l-.53-.75a.1.1 0 0 1 .03-.16zm12.54 0 .06.02h.01a.1.1 0 0 1 .03.16l-.53.76a.1.1 0 0 1-.16.02.1.1 0 0 1-.03-.16l.53-.75a.1.1 0 0 1 .1-.05m.75.58.08.03q.08.07.02.16L17.93 5.1a.1.1 0 0 1-.16.02v-.01a.1.1 0 0 1-.01-.16l1.18-1.41zm-14.04 0 .08.04 1.18 1.41a.1.1 0 0 1-.01.16.1.1 0 0 1-.16-.01L4.88 3.7a.1.1 0 0 1 .02-.16zm-.71.64.08.03.65.66A.1.1 0 0 1 5 5V5a.1.1 0 0 1-.16 0l-.66-.65a.1.1 0 0 1 0-.16h.01zm15.46 0 .08.03a.1.1 0 0 1 0 .16l-.65.66A.1.1 0 0 1 19 5a.1.1 0 0 1 0-.16l.65-.66zm.7.66q.07 0 .1.08a.1.1 0 0 1-.02.11l-7.6 8.08-9.23 6.05c-.08.05-.17.08-.21-.03a.1.1 0 0 1 .02-.11l7.6-8.08 9.23-6.05.12-.05zm-16.82.05.08.02 1.42 1.19a.1.1 0 0 1 .01.15v.01a.1.1 0 0 1-.16.01L3.55 5.06a.1.1 0 0 1-.01-.16zm17.34.75q.06 0 .1.05a.1.1 0 0 1-.03.16l-.75.53a.1.1 0 0 1-.16-.03.1.1 0 0 1 .02-.16l.76-.53zm-17.9 0 .06.02.76.53q.08.06.02.16a.1.1 0 0 1-.16.03l-.76-.53a.1.1 0 0 1-.02-.15v-.01a.1.1 0 0 1 .1-.05m-.52.8.06.02 1.6.92a.1.1 0 0 1 .03.16.1.1 0 0 1-.15.04l-1.6-.92a.1.1 0 0 1-.04-.15.1.1 0 0 1 .1-.06zm18.94 0a.1.1 0 0 1 .1.06.1.1 0 0 1-.04.16l-1.6.92a.1.1 0 0 1-.15-.04.1.1 0 0 1 .04-.16l1.6-.92zm-19.38.85.05.01.83.4a.1.1 0 0 1 .06.14v.01a.1.1 0 0 1-.15.05l-.84-.39a.1.1 0 0 1-.05-.15.1.1 0 0 1 .1-.07m19.81 0a.1.1 0 0 1 .11.07.1.1 0 0 1-.05.15l-.84.4a.1.1 0 0 1-.15-.06.1.1 0 0 1 .05-.15l.84-.4zm-20.18.88.04.01 1.74.63a.1.1 0 0 1 .06.15.1.1 0 0 1-.14.07l-1.73-.63a.1.1 0 0 1-.07-.15.1.1 0 0 1 .1-.07zm20.55 0a.1.1 0 0 1 .11.08.12.12 0 0 1-.07.15L20.58 9a.1.1 0 0 1-.14-.07.1.1 0 0 1 .06-.15l1.74-.63zm-20.84.91h.04l.89.25q.1.03.08.13v.01a.1.1 0 0 1-.14.08l-.9-.24a.1.1 0 0 1-.07-.14.1.1 0 0 1 .1-.09m21.13 0a.1.1 0 0 1 .11.09.1.1 0 0 1-.08.14l-.9.24a.1.1 0 0 1-.13-.08.1.1 0 0 1 .08-.14l.9-.24zM1.23 10h.02l1.82.32q.1.02.09.13a.1.1 0 0 1-.13.1L1.2 10.2a.1.1 0 0 1-.1-.13h.01a.1.1 0 0 1 .1-.1m21.52 0h.02q.09 0 .1.09a.1.1 0 0 1-.08.13l-1.82.33a.1.1 0 0 1-.13-.1.1.1 0 0 1 .1-.13zm-21.65.94h.01l.93.08a.1.1 0 0 1 .1.12v.01a.1.1 0 0 1-.12.1l-.93-.08a.1.1 0 0 1-.1-.12.1.1 0 0 1 .11-.11m21.78 0h.01q.1.01.11.1v.01a.1.1 0 0 1-.1.12l-.92.08a.1.1 0 0 1-.12-.1.1.1 0 0 1 .1-.13zm-11.82.73L6.1 16.95l6.07-3.98zm11.87.22q.11.01.12.11t-.12.12H21.1a.1.1 0 0 1-.11-.1V12q.01-.11.11-.12zm-21.87 0h1.85q.1.01.11.11V12q-.01.1-.11.11H1.06a.1.1 0 0 1-.1-.1v-.02q0-.1.1-.1m.96.88a.1.1 0 0 1 .12.1.1.1 0 0 1-.1.13l-.93.08a.1.1 0 0 1-.12-.1v-.01a.1.1 0 0 1 .1-.12zm19.95 0h.01l.92.08a.1.1 0 0 1 .1.12.1.1 0 0 1-.12.1l-.92-.07a.1.1 0 0 1-.1-.12v-.01a.1.1 0 0 1 .11-.1m-18.92.7q.09 0 .1.1a.1.1 0 0 1-.09.13l-1.8.32a.1.1 0 0 1-.14-.09.12.12 0 0 1 .1-.14l1.8-.31zm17.9 0h.02l1.82.33c.06 0 .1.07.09.13a.1.1 0 0 1-.13.1l-1.82-.33a.1.1 0 0 1-.09-.13.1.1 0 0 1 .1-.1M2.33 14.48a.1.1 0 0 1 .1.08.1.1 0 0 1-.07.14l-.9.24a.1.1 0 0 1-.13-.08.1.1 0 0 1 .08-.14l.89-.24zm19.33 0h.04l.9.24q.09.04.07.14a.1.1 0 0 1-.14.08l-.9-.24a.1.1 0 0 1-.07-.14.1.1 0 0 1 .1-.08m-18.2.51a.1.1 0 0 1 .1.08.1.1 0 0 1-.06.15l-1.74.63a.1.1 0 0 1-.14-.07.1.1 0 0 1 .07-.15L3.42 15zm17.08 0 .04.01 1.73.63a.1.1 0 0 1 .07.14v.01a.1.1 0 0 1-.14.07l-1.74-.63a.1.1 0 0 1-.06-.15.1.1 0 0 1 .1-.08zM2.92 16.12a.1.1 0 0 1 .1.06v.01a.1.1 0 0 1-.04.14l-.84.4a.1.1 0 0 1-.15-.06.1.1 0 0 1 .05-.15l.84-.4zm18.16 0h.04l.84.4q.1.05.05.15a.1.1 0 0 1-.15.06l-.83-.4a.1.1 0 0 1-.06-.14.1.1 0 0 1 .1-.07m-16.96.31q.07 0 .1.06a.1.1 0 0 1-.04.16l-1.6.92a.1.1 0 0 1-.15-.04.1.1 0 0 1 .04-.16l1.6-.92zm15.76 0q.02 0 .05.02l1.6.92a.1.1 0 0 1 .04.15.1.1 0 0 1-.16.05l-1.6-.92a.1.1 0 0 1-.03-.16.1.1 0 0 1 .1-.06m.33 1.2.06.02.75.53q.07.07.03.15v.01a.1.1 0 0 1-.16.03l-.76-.54a.1.1 0 0 1-.02-.15.1.1 0 0 1 .1-.05m-16.42 0q.07 0 .1.04v.01a.1.1 0 0 1-.03.15l-.75.54a.1.1 0 0 1-.15-.03h-.01a.1.1 0 0 1 .03-.16l.75-.53zm15.17.1.08.02 1.41 1.2a.1.1 0 0 1 .02.15.1.1 0 0 1-.17.02l-1.41-1.19a.1.1 0 0 1-.01-.16zM6.14 18.85l.08.03h.01a.1.1 0 0 1 .01.16l-1.18 1.41a.1.1 0 0 1-.15.01H4.9a.1.1 0 0 1-.02-.16l1.19-1.41zm11.7 0q.06 0 .1.04l1.18 1.41q.06.09-.02.16a.1.1 0 0 1-.16-.01l-1.18-1.41a.1.1 0 0 1 .01-.16zm-12.92.11.07.03.02.02a.1.1 0 0 1 0 .15l-.67.66a.1.1 0 0 1-.14 0l-.02-.01a.1.1 0 0 1 0-.15l.66-.67zm14.16 0 .08.03.66.67a.1.1 0 0 1 0 .15h-.01a.1.1 0 0 1-.15 0l-.66-.65a.1.1 0 0 1 0-.15v-.02zm-11.62.8.05.02a.1.1 0 0 1 .04.15l-.92 1.6a.1.1 0 0 1-.15.04.1.1 0 0 1-.05-.16l.92-1.6a.1.1 0 0 1 .1-.05m9.08 0a.1.1 0 0 1 .1.06l.93 1.6a.1.1 0 0 1-.04.15.1.1 0 0 1-.16-.04l-.92-1.6a.1.1 0 0 1 .04-.15zm-10.28.33q.03 0 .06.02.08.07.03.16l-.53.75a.1.1 0 0 1-.15.03.1.1 0 0 1-.04-.16l.53-.75a.1.1 0 0 1 .1-.05zm11.48 0q.06 0 .1.05l.53.75q.05.09-.03.16a.1.1 0 0 1-.16-.03l-.53-.75a.1.1 0 0 1 .03-.16zm-8.86.34h.04l.01.01a.1.1 0 0 1 .07.14l-.64 1.74a.1.1 0 0 1-.13.06H8.2a.1.1 0 0 1-.06-.14l.63-1.74a.1.1 0 0 1 .1-.07m6.23 0a.1.1 0 0 1 .1.07l.64 1.74a.1.1 0 0 1-.07.14h-.01a.1.1 0 0 1-.14-.06L15 20.58a.1.1 0 0 1 .06-.14h.02zm-4.7.41h.03q.1.03.1.13l-.33 1.82a.1.1 0 0 1-.13.09.1.1 0 0 1-.1-.13l.33-1.82a.1.1 0 0 1 .1-.09m3.15 0h.02a.1.1 0 0 1 .11.1l.32 1.8a.1.1 0 0 1-.09.14.1.1 0 0 1-.13-.1l-.33-1.8a.1.1 0 0 1 .1-.14m-5.79.12.04.01a.1.1 0 0 1 .06.15l-.39.84a.1.1 0 0 1-.15.05.1.1 0 0 1-.06-.15l.4-.83a.1.1 0 0 1 .1-.07m8.46 0a.1.1 0 0 1 .1.06l.4.84a.1.1 0 0 1-.06.15.1.1 0 0 1-.15-.05l-.4-.84a.1.1 0 0 1 .06-.14zm-4.24.02zq.1.01.12.11v1.84q0 .11-.12.12a.1.1 0 0 1-.11-.12V21.1q0-.1.1-.11m-2.59.58h.04q.1.04.08.14l-.24.9a.1.1 0 0 1-.14.07.1.1 0 0 1-.08-.14l.24-.89a.1.1 0 0 1 .1-.08m5.2 0a.1.1 0 0 1 .1.08l.24.9a.1.1 0 0 1-.08.13.1.1 0 0 1-.14-.08l-.24-.89a.1.1 0 0 1 .08-.14zm-3.48.3h.02q.1.01.1.12l-.08.92a.1.1 0 0 1-.12.1.1.1 0 0 1-.1-.11l.07-.93a.1.1 0 0 1 .11-.1m1.74 0h.02a.1.1 0 0 1 .1.1l.09.93a.1.1 0 0 1-.1.12h-.01a.1.1 0 0 1-.12-.1l-.08-.93a.1.1 0 0 1 .1-.12"/></symbol>
+    <symbol id="i-apple-music" viewBox="0 0 24 24"><path d="M24 6.12a9 9 0 0 0-.25-2.19A5 5 0 0 0 21.57.9 5 5 0 0 0 19.7.16a11 11 0 0 0-1.57-.15H6q-.23 0-.46.02a7 7 0 0 0-2.2.4A5 5 0 0 0 .12 4.62Q.02 5.2.01 5.8L0 5.89V18.1l.03.43c.05.81.15 1.62.5 2.37a5 5 0 0 0 3.23 2.8q.63.18 1.3.23.82.07 1.66.06h11.03a13 13 0 0 0 1.57-.1q1.24-.14 2.3-.81a5 5 0 0 0 1.87-2.2q.28-.65.37-1.33.16-1.02.14-2.04zm-6.43 4v5.7q.02.63-.24 1.21-.45.89-1.4 1.14-.51.15-1.06.17c-.95.05-1.77-.6-1.94-1.53a1.9 1.9 0 0 1 1.03-2.02q.5-.22 1.02-.33l1.14-.24q.41-.09.5-.51l.03-.2V8.07l-.03-.18q-.07-.24-.3-.24-.25.02-.48.07l-2.28.45-2.33.47-1.37.28-.05.01c-.27.08-.37.2-.39.5v7.93q.02.64-.22 1.23a2.1 2.1 0 0 1-1.43 1.23q-.53.15-1.07.17c-.96.04-1.76-.6-1.92-1.54a1.9 1.9 0 0 1 1.15-2.08 6 6 0 0 1 1.1-.3l.87-.18q.57-.14.6-.72V6.14q0-.19.04-.37.12-.42.55-.52l.77-.16 2.2-.45 2.27-.46 2.01-.4q.33-.07.66-.1c.31-.03.53.16.56.48l.01.22z"/></symbol>
+    <symbol id="i-app-store" viewBox="0 0 24 24"><path d="m8.8 14.92 6.12-11.04q.13-.22.24-.46.1-.2.17-.44a1.6 1.6 0 0 0-.07-.97 1.5 1.5 0 0 0-.62-.74 1.4 1.4 0 0 0-.92-.2q-.49.08-.84.44-.16.16-.29.37l-.26.45-.38.7-.39-.7q-.12-.23-.26-.45a2 2 0 0 0-.28-.37 1.5 1.5 0 0 0-.85-.43 1.4 1.4 0 0 0-.92.2q-.42.25-.62.73a1.6 1.6 0 0 0-.06.97q.06.23.16.44l.25.46 1.24 2.26-4.86 8.78H1.53a2 2 0 0 0-.45.08q-.47.15-.78.55a1.6 1.6 0 0 0 0 1.85q.3.41.78.55.22.06.45.07l.5.01h13.1q.03-.05.1-.27c.41-1.41-.62-2.84-2.04-2.84zm-5.69 3.62-.79 1.5-.24.47q-.1.22-.16.46-.12.5.07 1 .19.49.6.75a1.33 1.33 0 0 0 1.73-.24q.15-.17.28-.38l.25-.46L6 19.46c-.09-.15-.95-1.47-2.89-.92m20.59-3a1.5 1.5 0 0 0-.78-.54q-.23-.07-.45-.08h-3.82l-4.4-7.82c-.66.7-.95 1.48-1.07 2.2-.16 1.03.04 2.09.55 3L19 21.69l.26.44q.12.2.28.37a1.46 1.46 0 0 0 1.77.23q.43-.26.62-.72.2-.48.07-.97-.06-.23-.17-.43-.11-.23-.24-.46L20.37 18h1.6l.5-.01q.23-.01.45-.07a1.5 1.5 0 0 0 .78-.54 1.5 1.5 0 0 0 .3-.92 1.5 1.5 0 0 0-.3-.91"/></symbol>
   </defs>
 
-  <!-- === BACKGROUND === -->
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glowL)"/>
-  <rect width="1200" height="630" fill="url(#glowR)"/>
+  <rect width="1200" height="630" fill="#fafafa"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
 
-  <!-- Subtle vertical divider -->
-  <rect x="666" y="0" width="1" height="630" fill="#3b82f6" opacity="0.07"/>
+  <!-- Phone -->
+  <rect x="762" y="46" width="342" height="700" rx="54" fill="#fafafa" stroke="#0a0a0a" stroke-width="5"/>
+  <rect x="895" y="66" width="76" height="7" rx="3.5" fill="#0a0a0a"/>
+  <rect x="786" y="106" width="60" height="60" rx="16" fill="#EA4335"/><use href="#i-gmail" x="800" y="120" width="32" height="32" fill="#fff"/>
+  <rect x="862" y="106" width="60" height="60" rx="16" fill="#25D366"/><use href="#i-whatsapp" x="876" y="120" width="32" height="32" fill="#fff"/>
+  <rect x="938" y="106" width="60" height="60" rx="16" fill="url(#ig)"/><use href="#i-instagram" x="952" y="120" width="32" height="32" fill="#fff"/>
+  <rect x="1014" y="106" width="60" height="60" rx="16" fill="#000000"/><use href="#i-x" x="1028" y="120" width="32" height="32" fill="#fff"/>
+  <rect x="786" y="188" width="60" height="60" rx="16" fill="#5865F2"/><use href="#i-discord" x="800" y="202" width="32" height="32" fill="#fff"/>
+  <rect x="862" y="188" width="60" height="60" rx="16" fill="#1DB954"/><use href="#i-spotify" x="876" y="202" width="32" height="32" fill="#fff"/>
+  <rect x="938" y="188" width="60" height="60" rx="16" fill="#FF0000"/><use href="#i-youtube" x="952" y="202" width="32" height="32" fill="#fff"/>
+  <rect x="1014" y="188" width="60" height="60" rx="16" fill="#0088CC"/><use href="#i-telegram" x="1028" y="202" width="32" height="32" fill="#fff"/>
+  <rect x="786" y="270" width="60" height="60" rx="16" fill="#FF2D55"/><use href="#i-tiktok" x="800" y="284" width="32" height="32" fill="#fff"/>
+  <rect x="862" y="270" width="60" height="60" rx="16" fill="#FF4500"/><use href="#i-reddit" x="876" y="284" width="32" height="32" fill="#fff"/>
+  <rect x="938" y="270" width="60" height="60" rx="16" fill="#FFFC00"/><use href="#i-snapchat" x="952" y="284" width="32" height="32" fill="#000"/>
+  <rect x="1014" y="270" width="60" height="60" rx="16" fill="#000000"/><use href="#i-threads" x="1028" y="284" width="32" height="32" fill="#fff"/>
 
-  <!-- === LEFT SECTION === -->
+  <!-- Name -->
+  <svg x="72" y="70" width="116" height="116" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0a0a0a"/><path d="M37.15 84.85A34 34 0 1 1 84.85 37.15Z" fill="#fafafa"/><path d="M90.85 43.15A34 34 0 1 1 43.15 90.85Z" fill="#ff3b30"/></svg>
+  <text x="68" y="322" font-family="'Barlow Semi Condensed', Arial, sans-serif" font-weight="700" font-size="124" letter-spacing="-2.5" fill="#0a0a0a">Badge Buster</text>
+  <g font-family="Barlow, Arial, sans-serif" font-size="38" fill="#0a0a0a"><text x="72" y="384">How to wipe every red dot</text><text x="72" y="432">off your home screen.</text></g>
 
-  <!-- Slash logo -->
-  <g transform="translate(60 115) scale(0.625)">
-    <rect width="128" height="128" rx="28" fill="#0a0a0a" stroke="#2a2a3a" stroke-width="2.4"/>
-    <path d="M37.15 84.85A34 34 0 1 1 84.85 37.15Z" fill="#fafafa"/>
-    <path d="M90.85 43.15A34 34 0 1 1 43.15 90.85Z" fill="#ff3b30"/>
+  <!-- Badges -->
+  <g font-family="Barlow, Arial, sans-serif" font-weight="600" fill="#fff" text-anchor="middle">
+    <g transform="translate(92 601) rotate(-22)"><circle r="29" fill="#e3291e"/><text y="9.0" font-size="26">3</text></g>
+    <g transform="translate(160 594) rotate(14)"><circle r="36" fill="#e3291e"/><text y="11.2" font-size="32">12</text></g>
+    <g transform="translate(238 588) rotate(-34)"><circle r="42" fill="#e3291e"/><text y="13.0" font-size="37">24</text></g>
+    <g transform="translate(315 596) rotate(96)"><circle r="34" fill="#e3291e"/><text y="10.5" font-size="30">8</text></g>
+    <g transform="translate(411 567) rotate(-16)"><circle r="63" fill="#e3291e"/><text y="19.5" font-size="55">99</text></g>
+    <g transform="translate(505 599) rotate(40)"><circle r="31" fill="#e3291e"/><text y="9.6" font-size="27">5</text></g>
+    <g transform="translate(569 597) rotate(-70)"><circle r="33" fill="#e3291e"/><text y="10.2" font-size="29">7</text></g>
+    <g transform="translate(650 582) rotate(12)"><circle r="48" fill="#e3291e"/><text y="14.9" font-size="42">41</text></g>
+    <g transform="translate(722 602) rotate(-12)"><circle r="28" fill="#e3291e"/><text y="8.7" font-size="25">2</text></g>
+    <g transform="translate(1138 598) rotate(24)"><circle r="32" fill="#e3291e"/><text y="9.9" font-size="28">6</text></g>
+    <g transform="translate(1050 392) rotate(-20)"><circle r="26" fill="#e3291e"/><text y="8.1" font-size="23">1</text></g>
   </g>
-
-  <!-- Title: Badge -->
-  <text x="60" y="292" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="88" font-weight="800" fill="#e8e8f0" letter-spacing="-3">Badge</text>
-
-  <!-- Title: Buster (blue gradient) -->
-  <text x="60" y="380" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="88" font-weight="800" fill="url(#blue)" letter-spacing="-3">Buster</text>
-
-  <!-- Blue accent underline -->
-  <rect x="60" y="394" width="224" height="5" rx="2.5" fill="url(#blue)"/>
-
-  <!-- Tagline -->
-  <text x="60" y="443" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="20" fill="#9898b8">One tap to wipe every red dot</text>
-  <text x="60" y="470" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="20" fill="#9898b8">off your home screen.</text>
-
-  <!-- Concept pill tag -->
-  <rect x="60" y="496" width="198" height="32" rx="16" fill="#141430" stroke="#2a2a50" stroke-width="1"/>
-  <text x="159" y="517" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="13" fill="#5878c8" text-anchor="middle" font-weight="500">A UX concept · No app needed</text>
-
-  <!-- URL -->
-  <text x="60" y="578" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="15" fill="#4060a0" letter-spacing="0.4">badgebuster.app</text>
-
-  <!-- Scattered decorative red dots (badge fatigue motif) -->
-  <circle cx="672" cy="148" r="4.5" fill="#ff3b30" opacity="0.28"/>
-  <circle cx="686" cy="310" r="3.5" fill="#ff3b30" opacity="0.22"/>
-  <circle cx="660" cy="450" r="5.5" fill="#ff3b30" opacity="0.18"/>
-  <circle cx="690" cy="520" r="3" fill="#ff3b30" opacity="0.25"/>
-  <circle cx="650" cy="220" r="2.5" fill="#ff3b30" opacity="0.2"/>
-
-  <!-- === RIGHT SECTION: Phone Mockup === -->
-
-  <!-- Phone glow ellipse -->
-  <ellipse cx="838" cy="594" rx="105" ry="16" fill="#3b82f6" opacity="0.12"/>
-
-  <!-- Phone hardware body -->
-  <rect x="715" y="50" width="246" height="530" rx="42" fill="url(#phoneBg)" filter="url(#shadow)"/>
-  <rect x="715" y="50" width="246" height="530" rx="42" fill="none" stroke="#2e2e4a" stroke-width="1.5"/>
-
-  <!-- Side buttons (hardware) -->
-  <rect x="959" y="158" width="5" height="46" rx="2.5" fill="#2a2a42"/>
-  <rect x="712" y="148" width="5" height="36" rx="2.5" fill="#2a2a42"/>
-  <rect x="712" y="194" width="5" height="36" rx="2.5" fill="#2a2a42"/>
-
-  <!-- === SCREEN CONTENT (clipped to screen shape) === -->
-  <g clip-path="url(#screenClip)">
-
-    <!-- Screen fill -->
-    <rect x="726" y="62" width="224" height="507" rx="28" fill="#0e0e18"/>
-
-    <!-- Dynamic Island pill -->
-    <rect x="797" y="72" width="82" height="24" rx="12" fill="#0a0a12"/>
-
-    <!-- Status bar: time -->
-    <text x="740" y="95" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#d8d8e8">9:41</text>
-
-    <!-- Status bar: signal bars -->
-    <rect x="893" y="87" width="3" height="6" rx="1" fill="#c0c0d0"/>
-    <rect x="898" y="85" width="3" height="8" rx="1" fill="#c0c0d0"/>
-    <rect x="903" y="83" width="3" height="10" rx="1" fill="#c0c0d0"/>
-    <rect x="908" y="81" width="3" height="12" rx="1" fill="#c0c0d0" opacity="0.4"/>
-
-    <!-- Status bar: battery -->
-    <rect x="916" y="84" width="22" height="12" rx="2" fill="none" stroke="#c0c0d0" stroke-width="1.2"/>
-    <rect x="917.5" y="85.5" width="16" height="9" rx="1" fill="#c0c0d0"/>
-    <rect x="938.5" y="87" width="2.5" height="6" rx="1" fill="#c0c0d0" opacity="0.6"/>
-
-    <!-- ====================================================== -->
-    <!-- APP GRID: 4 cols × 4 rows, 46×46 icons, 10px gap       -->
-    <!-- Col x: 732, 788, 844, 900                               -->
-    <!-- Row y: 110, 166, 222, 278                               -->
-    <!-- Badge center: (icon_x + 38, icon_y + 6)                 -->
-    <!-- ====================================================== -->
-
-    <!-- ROW 1 ================================================ -->
-
-    <!-- [0,0] Gmail: red, "G", badge 12 -->
-    <rect x="732" y="110" width="46" height="46" rx="11" fill="#c5221f"/>
-    <text x="755" y="140" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">G</text>
-    <circle cx="770" cy="116" r="10" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="770" y="120" font-family="system-ui,Arial,sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle">12</text>
-
-    <!-- [1,0] WhatsApp: green, "W", badge 3 -->
-    <rect x="788" y="110" width="46" height="46" rx="11" fill="#128c7e"/>
-    <text x="811" y="140" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">W</text>
-    <circle cx="826" cy="116" r="9" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="826" y="120" font-family="system-ui,Arial,sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">3</text>
-
-    <!-- [2,0] Instagram: purple, "IG", badge 7 -->
-    <rect x="844" y="110" width="46" height="46" rx="11" fill="#833ab4"/>
-    <text x="867" y="140" font-family="system-ui,Arial,sans-serif" font-size="15" font-weight="700" fill="white" text-anchor="middle">IG</text>
-    <circle cx="882" cy="116" r="9" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="882" y="120" font-family="system-ui,Arial,sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">7</text>
-
-    <!-- [3,0] X/Twitter: dark, "X", NO badge -->
-    <rect x="900" y="110" width="46" height="46" rx="11" fill="#16181c"/>
-    <text x="923" y="140" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">X</text>
-
-    <!-- ROW 2 ================================================ -->
-
-    <!-- [0,1] Discord: indigo, "DC", badge 24 -->
-    <rect x="732" y="166" width="46" height="46" rx="11" fill="#5865f2"/>
-    <text x="755" y="196" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">DC</text>
-    <circle cx="770" cy="172" r="10" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="770" y="176" font-family="system-ui,Arial,sans-serif" font-size="8.5" font-weight="700" fill="white" text-anchor="middle">24</text>
-
-    <!-- [1,1] Spotify: dark, "S" green, NO badge -->
-    <rect x="788" y="166" width="46" height="46" rx="11" fill="#121212"/>
-    <text x="811" y="196" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="#1db954" text-anchor="middle">S</text>
-
-    <!-- [2,1] YouTube: very dark red, "YT" red, badge 5 -->
-    <rect x="844" y="166" width="46" height="46" rx="11" fill="#1a0000"/>
-    <text x="867" y="196" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="#ff2020" text-anchor="middle">YT</text>
-    <circle cx="882" cy="172" r="9" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="882" y="176" font-family="system-ui,Arial,sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">5</text>
-
-    <!-- [3,1] Telegram: sky blue, "T", badge 11 -->
-    <rect x="900" y="166" width="46" height="46" rx="11" fill="#0088cc"/>
-    <text x="923" y="196" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">T</text>
-    <circle cx="938" cy="172" r="10" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="938" y="176" font-family="system-ui,Arial,sans-serif" font-size="8.5" font-weight="700" fill="white" text-anchor="middle">11</text>
-
-    <!-- ROW 3 ================================================ -->
-
-    <!-- [0,2] Reddit: orange, "R", badge 4 -->
-    <rect x="732" y="222" width="46" height="46" rx="11" fill="#ff4500"/>
-    <text x="755" y="252" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">R</text>
-    <circle cx="770" cy="228" r="9" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="770" y="232" font-family="system-ui,Arial,sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">4</text>
-
-    <!-- [1,2] Snapchat: yellow, "SC" dark, badge 9 -->
-    <rect x="788" y="222" width="46" height="46" rx="11" fill="#ffee00"/>
-    <text x="811" y="252" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">SC</text>
-    <circle cx="826" cy="228" r="9" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="826" y="232" font-family="system-ui,Arial,sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">9</text>
-
-    <!-- [2,2] TikTok: near black, "Tk", NO badge -->
-    <rect x="844" y="222" width="46" height="46" rx="11" fill="#080808"/>
-    <text x="867" y="252" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">Tk</text>
-
-    <!-- [3,2] Messages: green, "M", badge 2 -->
-    <rect x="900" y="222" width="46" height="46" rx="11" fill="#34c759"/>
-    <text x="923" y="252" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">M</text>
-    <circle cx="938" cy="228" r="9" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="938" y="232" font-family="system-ui,Arial,sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">2</text>
-
-    <!-- ROW 4 ================================================ -->
-
-    <!-- [0,3] Safari: blue, "Sa", NO badge -->
-    <rect x="732" y="278" width="46" height="46" rx="11" fill="#006cff"/>
-    <text x="755" y="308" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">Sa</text>
-
-    <!-- [1,3] Music: coral red, "Mu", badge 18 -->
-    <rect x="788" y="278" width="46" height="46" rx="11" fill="#fc3c44"/>
-    <text x="811" y="308" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">Mu</text>
-    <circle cx="826" cy="284" r="10" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="826" y="288" font-family="system-ui,Arial,sans-serif" font-size="8.5" font-weight="700" fill="white" text-anchor="middle">18</text>
-
-    <!-- [2,3] App Store: blue, "AS", badge 6 -->
-    <rect x="844" y="278" width="46" height="46" rx="11" fill="#0d84ff"/>
-    <text x="867" y="308" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">AS</text>
-    <circle cx="882" cy="284" r="9" fill="#ff3b30" filter="url(#badgeGlow)"/>
-    <text x="882" y="288" font-family="system-ui,Arial,sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">6</text>
-
-    <!-- [3,3] Settings: gray, "Se", NO badge -->
-    <rect x="900" y="278" width="46" height="46" rx="11" fill="#636366"/>
-    <text x="923" y="308" font-family="system-ui,Arial,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">Se</text>
-
-    <!-- ====================================================== -->
-    <!-- BELOW GRID                                              -->
-    <!-- ====================================================== -->
-
-    <!-- Thin divider -->
-    <line x1="732" y1="338" x2="945" y2="338" stroke="#2a2a3a" stroke-width="1" opacity="0.7"/>
-
-    <!-- Badge count label -->
-    <text x="838" y="362" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="13" fill="#5a5a80" text-anchor="middle">101 notification badges · 11 apps</text>
-
-    <!-- Clear All Badges button -->
-    <rect x="742" y="372" width="192" height="50" rx="25" fill="url(#btn)"/>
-    <!-- Subtle top highlight on button -->
-    <rect x="742" y="372" width="192" height="26" rx="25" fill="white" opacity="0.07"/>
-    <text x="838" y="403" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="white" text-anchor="middle">Clear All Badges</text>
-
-    <!-- Dock bar -->
-    <rect x="732" y="448" width="213" height="72" rx="18" fill="#15152a" opacity="0.92"/>
-    <rect x="732" y="448" width="213" height="72" rx="18" fill="none" stroke="#242440" stroke-width="1"/>
-
-    <!-- Dock icons (4) -->
-    <rect x="742" y="459" width="42" height="42" rx="10" fill="#1d6ae8"/>
-    <text x="763" y="486" font-family="system-ui,Arial,sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">P</text>
-
-    <rect x="792" y="459" width="42" height="42" rx="10" fill="#1a9140"/>
-    <text x="813" y="486" font-family="system-ui,Arial,sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">M</text>
-
-    <rect x="842" y="459" width="42" height="42" rx="10" fill="#e06812"/>
-    <text x="863" y="486" font-family="system-ui,Arial,sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="middle">C</text>
-
-    <rect x="892" y="459" width="42" height="42" rx="10" fill="#1e1e34" stroke="#2e2e48" stroke-width="1"/>
-    <text x="913" y="487" font-family="system-ui,Arial,sans-serif" font-size="22" fill="#60608a" text-anchor="middle">···</text>
-
-    <!-- Home indicator bar -->
-    <rect x="798" y="542" width="82" height="5" rx="2.5" fill="#8888a0" opacity="0.38"/>
-
-  </g>
-  <!-- End screen clip -->
-
 </svg>

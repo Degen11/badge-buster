@@ -74,11 +74,11 @@ test('content is readable without JavaScript or CSS', () => {
   const text = html
     .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<head>[\s\S]*?<\/head>/g, ' ')
     .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  for (const phrase of ['Badge Buster', 'One tap to wipe every red dot', 'iOS and Android sandbox every app', 'not a shipping product']) {
+  for (const phrase of ['Badge Buster', 'How to wipe every red dot', 'iOS and Android sandbox every app', 'Badge Buster will never ship']) {
     assert.ok(text.includes(phrase), phrase);
   }
   // Mock badge counts are decoration, so they stay out of the extracted text
-  assert.ok(text.trim().startsWith('Clear All Badges'), text.slice(0, 60));
+  assert.ok(text.trim().startsWith('Badge Buster How to wipe every red dot off your home screen. Clear all 208 badges'), text.slice(0, 120));
   assert.equal(tags('h1').length, 1);
   assert.equal(tags('main').length, 1);
   assert.ok(tags('img').every((t) => attr(t, 'alt')));
