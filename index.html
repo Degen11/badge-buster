@@ -768,6 +768,13 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+
+      /* Skip the entrance entirely, so content is there on the first frame */
+      .fade-up, .phone-entrance {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
